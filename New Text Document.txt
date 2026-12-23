@@ -1,0 +1,53 @@
+AuthMap — Visual API Security Auditor & Route AttackSurface Mapper
+
+AuthMap is a zeroconfig, deterministic static security auditor that scans any GitHub repository URL, local folder, or uploaded project archive, builds an interactive visual map of every API endpoint and middleware guard, and tells developers exactly what is vulnerable, where it is, and how to fix it.
+
+ Zero API Keys. Zero Database Setup. Zero Mock Data.
+ Clone, run two commands, and scan real codebases in under 60 seconds.
+
+
+
+The Problem
+
+AI coding assistants have made generating syntactically valid API endpoints effortless—but functional code is not secure code.
+ According to Veracode's Fall 2026 GenAI Code Security Update, roughly 38% of AIgenerated code tasks still contain known security vulnerabilities.
+ Enterprise repository analysis cited by the Cloud Security Alliance (2026) found that as AIassisted teams shipped code 3–4× faster, privilegeescalation paths surged by 322% and architectural design flaws rose by 153%.
+Traditional linters catch typos, and paid SAST tools require heavy CI/CD setup—leaving startups and developers shipping endpoints that silently skip authentication, objectownership checks (IDOR), input validation, or rate limiting.
+
+
+
+What AuthMap Does
+
+AuthMap turns static code auditing into an instant, visual, developerfriendly workflow:
+
+1. Three Real Code Ingestion Modes
+    GitHub Repository URL: Paste any public GitHub repo URL (fetched via GitHub's zipball API—no local `git` required).
+    Local Folder Path: Point directly to any project directory on your machine.
+    ZIP / Folder Upload: Drag and drop a `.zip` or folder directly in the browser.
+2. Real MultiPass Static Analysis (No Fake Scans)
+    Parses JavaScript & TypeScript codebases using real Babel AST traversal (`@babel/parser` & `@babel/traverse`) alongside a dedicated structural parser for Python (FastAPI / Flask / Django).
+    Autodetects frameworks (Next.js App Router, Next.js Pages API, Express, Fastify, Hono, FastAPI, Flask) and global middleware so globally protected routes are not falsely flagged.
+3. Interactive Visual AuthMap (`@xyflow/react`)
+    Renders a zoomable, filterable lefttoright attacksurface graph mapping Public Entry → Detected Auth/Middleware Guards → API Endpoints, colorcoded by risk level.
+    Click any route node to inspect the exact source code, line numbers, and remediation patch.
+4. Actionable, FrameworkSpecific Fixes
+    Every finding explains *why it matters in plain English*, highlights the exact offending lines, and provides a tailored Before vs. After fix matching the project's actual framework and route variables.
+5. Security Health Score, History & Export
+    Transparent 0–100 Security Score with local scan history tracking (`Score Delta` after you apply fixes and rescan).
+    1click export to Markdown (`AUTHMAP_REPORT.md`), JSON, or Printable PDF.
+    Full Light Mode & Dark Mode toggle with smooth transitions.
+
+
+ 60Second Quickstart
+
+Prerequisites: Node.js 18+ only. No `.env` file, no API keys, and no external database required.
+
+ 1. Clone the repository
+git clone [https://github.com/Prasanna16708/AuthMap]
+cd authmap
+
+ 2. Install dependencies
+npm install
+
+ 3. Start AuthMap
+npm run dev
